@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": false,
+    "layout": { "contentSize": "780px", "wideSize": "1120px" },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "navy", "color": "#0b2a4a", "name": "Navy" },
+        { "slug": "navy-2", "color": "#123a63", "name": "Navy light" },
+        { "slug": "cyan", "color": "#00c2d1", "name": "Cyan" },
+        { "slug": "amber", "color": "#ffb020", "name": "Amber" },
+        { "slug": "ink", "color": "#14212e", "name": "Ink" },
+        { "slug": "muted", "color": "#5b6b7b", "name": "Muted" },
+        { "slug": "bg", "color": "#f5f8fb", "name": "Light background" },
+        { "slug": "white", "color": "#ffffff", "name": "White" }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        { "slug": "system", "name": "System", "fontFamily": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif" }
+      ]
+    },
+    "spacing": { "blockGap": true }
+  },
+  "styles": {
+    "color": { "background": "#f5f8fb", "text": "#14212e" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--system)", "lineHeight": "1.6" },
+    "spacing": { "blockGap": "0px", "padding": { "top": "0px", "right": "0px", "bottom": "0px", "left": "0px" } }
+  },
+  "customTemplates": [
+    { "name": "page-sections", "title": "Full-width sections", "postTypes": [ "page" ] }
+  ],
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}
