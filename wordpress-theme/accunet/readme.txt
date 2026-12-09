@@ -1,11 +1,13 @@
 === Accunet ===
-Version: 1.0.0
-Requires at least: 6.0
+Version: 2.0.0
+Requires at least: 6.5
 Requires PHP: 7.4
 License: GPLv2 or later
 
-WordPress theme for Accunet Telecommunication Services (Talomo, Davao City).
+Block theme for Accunet Telecommunication Services (Talomo, Davao City).
 Same design as https://lhawzer.github.io/accunet-website/5-pages/
+Every section is made of WordPress blocks, so text, buttons, photos and
+links can be changed in the editor without touching code.
 
 == Install ==
 1. WordPress admin > Appearance > Themes > Add New Theme > Upload Theme.
@@ -13,24 +15,32 @@ Same design as https://lhawzer.github.io/accunet-website/5-pages/
 
 On activation the theme:
 * creates the pages Home, About, Services, Our Works, Careers and Contact
-  (pages that already exist with those slugs are kept),
+  and fills them with the designed sections (a page that already exists
+  with that slug and has content is left alone),
 * sets Home as the front page (Settings > Reading),
-* builds the header menu and footer links (Appearance > Menus).
+* creates the menu used in the header and the footer.
 
 == Editing ==
-* Phone, tap-to-call number, address, office hours and the Google Maps
-  search: Appearance > Customize > Business Details.
-* Menu: Appearance > Menus. Give an item the CSS class "cta" to show it as
-  the amber button (turn on "CSS Classes" under Screen Options).
-* Page text and photos live in the theme files:
-    front-page.php                  Home
-    templates/template-about.php    About
-    templates/template-services.php Services
-    templates/template-works.php    Our Works (photos in assets/images/works/)
-    templates/template-careers.php  Careers
-    templates/template-contact.php  Contact
-* Any other page you add in the editor uses the same header, footer and
-  styling (page.php).
+* Page text, buttons and photos: Pages > open the page > click any text or
+  photo and change it.
+* Header, footer and the phone/Directions bar on phones:
+  Appearance > Editor > Patterns > Header / Footer.
+* Menu: Appearance > Editor > Navigation. Give a menu link the extra CSS
+  class "cta" (Advanced panel) to show it as the amber button.
+* Our Works photos: each photo is an Image block inside the gallery. Use
+  Replace to change a photo, Link to set the full-size photo, and the
+  caption for the title (bold) and place. The Advanced > Additional CSS
+  class sets its filter: cat-pole, cat-site or cat-civil (add "wide" to
+  make it span two columns).
+* Button styles (Advanced > Additional CSS class on a Button block):
+  btn-primary (amber), btn-ghost (outline on dark), btn-ghost-dark
+  (outline on light), add btn-call for the phone icon.
+* Drawn illustrations and icons are Custom HTML blocks.
+* To rebuild a page from scratch: add a new page, choose the
+  "Full-width sections" template, then insert one of the
+  "Accunet pages" patterns.
+* New ordinary pages and posts use the same header and footer with a
+  simple text layout.
 
 == Before going live ==
 The theme does not block search engines. While the site is a preview, tick

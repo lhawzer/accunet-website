@@ -1,0 +1,4 @@
+/* Editor only: show everything without the scroll animation, and keep the call bar in view. */
+.reveal { opacity: 1 !important; transform: none !important; }
+.callbar { position: static !important; display: flex !important; }
+header { position: static !important; }

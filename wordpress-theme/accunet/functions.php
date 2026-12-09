@@ -1,6 +1,6 @@
 <?php
 /**
- * Accunet theme functions.
+ * Accunet block theme functions.
  *
  * @package Accunet
  */
@@ -9,22 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ACCUNET_VERSION', '1.0.0' );
+define( 'ACCUNET_VERSION', '2.0.0' );
 
 /**
  * Theme setup.
  */
 function accunet_setup() {
-	add_theme_support( 'title-tag' );
+	add_theme_support( 'editor-styles' );
+	add_editor_style( array( 'style.css', 'assets/css/editor.css' ) );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
-	register_nav_menus(
-		array(
-			'primary' => __( 'Main menu (header)', 'accunet' ),
-			'footer'  => __( 'Footer links', 'accunet' ),
-		)
-	);
 }
 add_action( 'after_setup_theme', 'accunet_setup' );
 
@@ -38,85 +32,12 @@ function accunet_assets() {
 add_action( 'wp_enqueue_scripts', 'accunet_assets' );
 
 /**
- * Business details, editable in Appearance > Customize > Business Details.
+ * Pattern category for the page layouts.
  */
-function accunet_defaults() {
-	return array(
-		'phone'   => '(084) 333 9035',
-		'tel'     => '+63843339035',
-		'address' => "Perkin St., Solariega, Talomo,\nDavao City, 8000 Davao del Sur",
-		'hours'   => 'Opens 9:00 AM',
-		'maps_q'  => 'Accunet Telecommunication Services, Perkin St, Solariega, Talomo, Davao City',
-	);
+function accunet_pattern_category() {
+	register_block_pattern_category( 'accunet', array( 'label' => __( 'Accunet pages', 'accunet' ) ) );
 }
-
-/**
- * Get a business detail.
- *
- * @param string $key Setting key.
- * @return string
- */
-function accunet_opt( $key ) {
-	$defaults = accunet_defaults();
-	$value    = get_theme_mod( 'accunet_' . $key, $defaults[ $key ] );
-	return '' === trim( (string) $value ) ? $defaults[ $key ] : $value;
-}
-
-/** Phone link, e.g. tel:+63843339035 */
-function accunet_tel_link() {
-	return 'tel:' . preg_replace( '/[^0-9+]/', '', accunet_opt( 'tel' ) );
-}
-
-/** Google Maps directions link. */
-function accunet_directions_url() {
-	return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( accunet_opt( 'maps_q' ) );
-}
-
-/** Google Maps embed for the Contact page. */
-function accunet_map_embed_url() {
-	return 'https://www.google.com/maps?q=' . rawurlencode( accunet_opt( 'maps_q' ) ) . '&output=embed';
-}
-
-/**
- * Customizer: Business Details section.
- *
- * @param WP_Customize_Manager $wp_customize Customizer.
- */
-function accunet_customize_register( $wp_customize ) {
-	$wp_customize->add_section(
-		'accunet_business',
-		array(
-			'title'    => __( 'Business Details', 'accunet' ),
-			'priority' => 30,
-		)
-	);
-	$fields   = array(
-		'phone'   => array( __( 'Phone number (as shown)', 'accunet' ), 'text' ),
-		'tel'     => array( __( 'Phone number for tap-to-call (with country code, e.g. +63843339035)', 'accunet' ), 'text' ),
-		'address' => array( __( 'Address', 'accunet' ), 'textarea' ),
-		'hours'   => array( __( 'Office hours', 'accunet' ), 'text' ),
-		'maps_q'  => array( __( 'Google Maps search (used for the map and Directions buttons)', 'accunet' ), 'text' ),
-	);
-	$defaults = accunet_defaults();
-	foreach ( $fields as $key => $field ) {
-		$wp_customize->add_setting(
-			'accunet_' . $key,
-			array(
-				'default'           => $defaults[ $key ],
-				'sanitize_callback' => 'textarea' === $field[1] ? 'sanitize_textarea_field' : 'sanitize_text_field',
-			)
-		);
-		$wp_customize->add_control(
-			'accunet_' . $key,
-			array(
-				'label'   => $field[0],
-				'section' => 'accunet_business',
-				'type'    => $field[1],
-			)
-		);
-	}
-}
-add_action( 'customize_register', 'accunet_customize_register' );
+add_action( 'init', 'accunet_pattern_category' );
 
 /**
  * URL of a page by its slug, falling back to /slug/.
@@ -125,25 +46,7 @@ add_action( 'customize_register', 'accunet_customize_register' );
  * @return string
  */
 function accunet_page_url( $slug ) {
-	$template_map = array(
-		'about'     => 'templates/template-about.php',
-		'services'  => 'templates/template-services.php',
-		'our-works' => 'templates/template-works.php',
-		'careers'   => 'templates/template-careers.php',
-		'contact'   => 'templates/template-contact.php',
-	);
 	$page = get_page_by_path( $slug );
-	if ( ! $page && isset( $template_map[ $slug ] ) ) {
-		// The page may have been renamed: find it by its template instead.
-		$found = get_pages(
-			array(
-				'meta_key'   => '_wp_page_template',
-				'meta_value' => $template_map[ $slug ],
-				'number'     => 1,
-			)
-		);
-		$page  = $found ? $found[0] : null;
-	}
 	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
 }
 
@@ -152,18 +55,18 @@ function accunet_page_url( $slug ) {
  */
 function accunet_head_meta() {
 	$descriptions = array(
-		'templates/template-about.php'    => 'About Accunet Telecommunication Services, a telecommunications contractor based in Talomo, Davao City, working on telecom projects across Mindanao.',
-		'templates/template-services.php' => 'Accunet services: technical site surveys, field team coordination, survey documentation and validation, and GPS tracking devices.',
-		'templates/template-works.php'    => 'Photos of Accunet telecom projects across Mindanao: pole and tower installation, cell site work and civil works.',
-		'templates/template-careers.php'  => 'Careers at Accunet Telecommunication Services: field and back-office roles in Davao City.',
-		'templates/template-contact.php'  => 'Contact Accunet Telecommunication Services in Talomo, Davao City. Call ' . accunet_opt( 'phone' ) . '.',
+		'about'     => 'About Accunet Telecommunication Services, a telecommunications contractor based in Talomo, Davao City, working on telecom projects across Mindanao.',
+		'services'  => 'Accunet services: technical site surveys, field team coordination, survey documentation and validation, and GPS tracking devices.',
+		'our-works' => 'Photos of Accunet telecom projects across Mindanao: pole and tower installation, cell site work and civil works.',
+		'careers'   => 'Careers at Accunet Telecommunication Services: field and back-office roles in Davao City.',
+		'contact'   => 'Contact Accunet Telecommunication Services in Talomo, Davao City. Call (084) 333 9035.',
 	);
 	$desc = '';
 	if ( is_front_page() ) {
 		$desc = 'Accunet Telecommunication Services is a telecommunications contractor in Talomo, Davao City, providing technical site surveys, field operations, survey documentation validation and GPS tracking devices.';
 	} elseif ( is_page() ) {
-		$tpl  = get_page_template_slug();
-		$desc = isset( $descriptions[ $tpl ] ) ? $descriptions[ $tpl ] : '';
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		$desc = isset( $descriptions[ $slug ] ) ? $descriptions[ $slug ] : '';
 	}
 	if ( $desc ) {
 		echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
@@ -176,85 +79,44 @@ function accunet_head_meta() {
 add_action( 'wp_head', 'accunet_head_meta', 1 );
 
 /**
- * Menu items with the CSS class "cta" get the amber button style on their link,
- * and the current page link gets aria-current.
+ * Block markup of one of the theme's page patterns, with its links filled in.
  *
- * @param array   $atts Link attributes.
- * @param WP_Post $item Menu item.
- * @return array
+ * @param string $name Pattern file name without .php.
+ * @return string
  */
-function accunet_menu_link_atts( $atts, $item ) {
-	if ( in_array( 'cta', (array) $item->classes, true ) ) {
-		$atts['class'] = trim( ( isset( $atts['class'] ) ? $atts['class'] . ' ' : '' ) . 'cta' );
+function accunet_pattern_markup( $name ) {
+	$file = get_theme_file_path( 'patterns/' . $name . '.php' );
+	if ( ! file_exists( $file ) ) {
+		return '';
 	}
-	return $atts;
-}
-add_filter( 'nav_menu_link_attributes', 'accunet_menu_link_atts', 10, 2 );
-
-/**
- * Header menu used before a menu is set up in Appearance > Menus.
- */
-function accunet_fallback_menu() {
-	$items = array(
-		array( home_url( '/' ), __( 'Home', 'accunet' ), is_front_page(), '' ),
-		array( accunet_page_url( 'about' ), __( 'About', 'accunet' ), is_page_template( 'templates/template-about.php' ), '' ),
-		array( accunet_page_url( 'services' ), __( 'Services', 'accunet' ), is_page_template( 'templates/template-services.php' ), '' ),
-		array( accunet_page_url( 'our-works' ), __( 'Our Works', 'accunet' ), is_page_template( 'templates/template-works.php' ), '' ),
-		array( accunet_page_url( 'careers' ), __( 'Careers', 'accunet' ), is_page_template( 'templates/template-careers.php' ), '' ),
-		array( accunet_page_url( 'contact' ), __( 'Contact Us', 'accunet' ), is_page_template( 'templates/template-contact.php' ), 'cta' ),
-	);
-	echo '<ul class="menu" id="menu">';
-	foreach ( $items as $i ) {
-		printf(
-			'<li><a href="%s"%s%s>%s</a></li>',
-			esc_url( $i[0] ),
-			$i[3] ? ' class="' . esc_attr( $i[3] ) . '"' : '',
-			$i[2] ? ' aria-current="page"' : '',
-			esc_html( $i[1] )
-		);
-	}
-	echo '</ul>';
+	ob_start();
+	include $file;
+	return trim( ob_get_clean() );
 }
 
 /**
- * Footer links used before a footer menu is set up.
- */
-function accunet_fallback_footer_menu() {
-	$items = array(
-		home_url( '/' )                => __( 'Home', 'accunet' ),
-		accunet_page_url( 'about' )     => __( 'About', 'accunet' ),
-		accunet_page_url( 'services' )  => __( 'Services', 'accunet' ),
-		accunet_page_url( 'our-works' ) => __( 'Our Works', 'accunet' ),
-		accunet_page_url( 'careers' )   => __( 'Careers', 'accunet' ),
-		accunet_page_url( 'contact' )   => __( 'Contact', 'accunet' ),
-	);
-	echo '<ul class="foot-links">';
-	foreach ( $items as $url => $label ) {
-		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
-	}
-	echo '</ul>';
-}
-
-/**
- * On activation: create the pages, set the home page and build the menus.
- * Existing pages and menus are left alone, so switching themes back and forth is safe.
+ * On activation: create the six pages with their content, set the home page
+ * and build the menu. Pages that already have content are left alone.
  */
 function accunet_activate() {
 	$pages = array(
-		'home'      => array( 'Home', '' ),
-		'about'     => array( 'About', 'templates/template-about.php' ),
-		'services'  => array( 'Services', 'templates/template-services.php' ),
-		'our-works' => array( 'Our Works', 'templates/template-works.php' ),
-		'careers'   => array( 'Careers', 'templates/template-careers.php' ),
-		'contact'   => array( 'Contact', 'templates/template-contact.php' ),
+		'home'      => array( 'Home', 'page-home' ),
+		'about'     => array( 'About', 'page-about' ),
+		'services'  => array( 'Services', 'page-services' ),
+		'our-works' => array( 'Our Works', 'page-works' ),
+		'careers'   => array( 'Careers', 'page-careers' ),
+		'contact'   => array( 'Contact', 'page-contact' ),
 	);
 	$ids   = array();
+	$fresh = array();
+
+	// First make sure every page exists, so links between pages resolve.
 	foreach ( $pages as $slug => $p ) {
 		$existing = get_page_by_path( $slug );
 		if ( $existing ) {
 			$ids[ $slug ] = $existing->ID;
-			if ( $p[1] && ! get_page_template_slug( $existing->ID ) ) {
-				update_post_meta( $existing->ID, '_wp_page_template', $p[1] );
+			if ( '' === trim( $existing->post_content ) ) {
+				$fresh[] = $slug;
 			}
 			continue;
 		}
@@ -264,15 +126,23 @@ function accunet_activate() {
 				'post_status' => 'publish',
 				'post_title'  => $p[0],
 				'post_name'   => $slug,
-				'post_content' => '',
 			)
 		);
 		if ( $id && ! is_wp_error( $id ) ) {
 			$ids[ $slug ] = $id;
-			if ( $p[1] ) {
-				update_post_meta( $id, '_wp_page_template', $p[1] );
-			}
+			$fresh[]      = $slug;
 		}
+	}
+
+	// Then fill in the designed content and the full-width template.
+	foreach ( $fresh as $slug ) {
+		wp_update_post(
+			array(
+				'ID'           => $ids[ $slug ],
+				'post_content' => wp_slash( accunet_pattern_markup( $pages[ $slug ][1] ) ),
+			)
+		);
+		update_post_meta( $ids[ $slug ], '_wp_page_template', 'page-sections' );
 	}
 
 	if ( 'page' !== get_option( 'show_on_front' ) && ! empty( $ids['home'] ) ) {
@@ -280,44 +150,46 @@ function accunet_activate() {
 		update_option( 'page_on_front', $ids['home'] );
 	}
 
-	$locations = get_theme_mod( 'nav_menu_locations', array() );
-	$menus     = array(
-		'primary' => array( 'Accunet Main Menu', array( 'Home' => 'home', 'About' => 'about', 'Services' => 'services', 'Our Works' => 'our-works', 'Careers' => 'careers', 'Contact Us' => 'contact' ) ),
-		'footer'  => array( 'Accunet Footer Links', array( 'Home' => 'home', 'About' => 'about', 'Services' => 'services', 'Our Works' => 'our-works', 'Careers' => 'careers', 'Contact' => 'contact' ) ),
-	);
-	foreach ( $menus as $location => $menu ) {
-		if ( ! empty( $locations[ $location ] ) && wp_get_nav_menu_object( $locations[ $location ] ) ) {
-			continue;
-		}
-		$menu_obj = wp_get_nav_menu_object( $menu[0] );
-		$menu_id  = $menu_obj ? $menu_obj->term_id : wp_create_nav_menu( $menu[0] );
-		if ( is_wp_error( $menu_id ) ) {
-			continue;
-		}
-		if ( ! $menu_obj ) {
-			$order = 1;
-			foreach ( $menu[1] as $label => $slug ) {
-				if ( empty( $ids[ $slug ] ) ) {
-					continue;
-				}
-				wp_update_nav_menu_item(
-					$menu_id,
-					0,
-					array(
-						'menu-item-title'     => $label,
-						'menu-item-object'    => 'page',
-						'menu-item-object-id' => $ids[ $slug ],
-						'menu-item-type'      => 'post_type',
-						'menu-item-status'    => 'publish',
-						'menu-item-position'  => $order++,
-						'menu-item-classes'   => ( 'primary' === $location && 'contact' === $slug ) ? 'cta' : '',
-					)
-				);
+	// Menu used by the header and the footer links.
+	$nav_id = (int) get_option( 'accunet_nav_id' );
+	if ( ! $nav_id || ! get_post( $nav_id ) ) {
+		$labels = array(
+			'home'      => 'Home',
+			'about'     => 'About',
+			'services'  => 'Services',
+			'our-works' => 'Our Works',
+			'careers'   => 'Careers',
+			'contact'   => 'Contact Us',
+		);
+		$links  = '';
+		foreach ( $labels as $slug => $label ) {
+			if ( empty( $ids[ $slug ] ) ) {
+				continue;
 			}
+			$attrs = array(
+				'label' => $label,
+				'type'  => 'page',
+				'id'    => $ids[ $slug ],
+				'url'   => get_permalink( $ids[ $slug ] ),
+				'kind'  => 'post-type',
+			);
+			if ( 'contact' === $slug ) {
+				$attrs['className'] = 'cta';
+			}
+			$links .= '<!-- wp:navigation-link ' . wp_json_encode( $attrs ) . ' /-->' . "\n";
 		}
-		$locations[ $location ] = $menu_id;
+		$nav_id = wp_insert_post(
+			array(
+				'post_type'    => 'wp_navigation',
+				'post_status'  => 'publish',
+				'post_title'   => 'Accunet Menu',
+				'post_content' => wp_slash( $links ),
+			)
+		);
+		if ( $nav_id && ! is_wp_error( $nav_id ) ) {
+			update_option( 'accunet_nav_id', $nav_id );
+		}
 	}
-	set_theme_mod( 'nav_menu_locations', $locations );
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'accunet_activate' );
