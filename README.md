@@ -9,6 +9,6 @@ Note: `index.html` contains a `noindex` meta tag so search engines don't list th
 ## Two versions to compare
 
 - **One-page version:** `index.html` (site root) → https://lhawzer.github.io/accunet-website/
-- **Multi-page version:** `5-pages/` (Home, About, Services, Our Works, Careers, Contact) → https://lhawzer.github.io/accunet-website/5-pages/
+- **5-page version:** `5-pages/` (Home, About, Services, Careers, Contact) → https://lhawzer.github.io/accunet-website/5-pages/
 
 The 5-page version uses the same design, content and illustrations, with shared `style.css` and `script.js`.
