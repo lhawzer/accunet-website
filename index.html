@@ -98,51 +98,54 @@
 
 
   /* Our Works */
-  #works{background:#fff}
-  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-  .filters button{font:inherit;font-size:.9rem;font-weight:600;color:var(--navy);background:var(--bg);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:40px}
+  #works{background:var(--bg)}
+  .works-hint{color:var(--muted);font-size:.95rem;text-align:center}
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;position:sticky;top:64px;z-index:20;background:var(--bg);padding:10px 0}
+  .filters button{font:inherit;font-size:.9rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+  .filters button span{font-size:.75rem;font-weight:700;background:var(--bg);color:var(--muted);border-radius:999px;padding:2px 8px}
   .filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:14px;margin-top:28px;list-style:none}
+  .filters button[aria-pressed="true"] span{background:rgba(255,255,255,.18);color:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px;list-style:none}
   .gallery li[hidden]{display:none}
-  .gallery .wide{grid-column:span 2}
-  .shot{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#dfe7ee;aspect-ratio:4/5;font:inherit;text-align:left}
-  .wide .shot{aspect-ratio:auto;height:100%;min-height:300px}
-  .wide .shot figure{position:absolute;inset:0}
-  .shot figure{height:100%}
-  .shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-  .shot:hover img{transform:scale(1.04)}
+  .shot{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in;background:#fff;font:inherit;color:inherit;text-align:left;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  .shot:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .shot:active{transform:scale(.99)}
   .shot:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-  .shot figcaption{position:absolute;inset:auto 0 0 0;padding:34px 12px 11px;background:linear-gradient(transparent,rgba(7,28,50,.88));color:#fff;line-height:1.3}
-  .shot strong{display:block;font-size:.92rem}
-  .shot span{display:block;font-size:.78rem;opacity:.8;margin-top:2px}
-  .works-cta{text-align:center;margin-top:30px;color:var(--muted)}
-  .works-cta a{color:var(--navy);font-weight:700}
+  .ph{position:relative;display:block;aspect-ratio:1/1;background:#dfe7ee;overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .zoom{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(7,28,50,.72);color:#fff;display:grid;place-items:center}
+  .zoom svg{width:18px;height:18px}
+  .meta{display:flex;flex-direction:column;gap:6px;padding:14px 16px 18px}
+  .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#007f89;background:rgba(0,194,209,.12);padding:3px 9px;border-radius:999px}
+  .meta strong{font-size:1.02rem;line-height:1.3;color:var(--navy)}
+  .loc{display:flex;gap:6px;align-items:flex-start;font-size:.86rem;color:var(--muted);line-height:1.35}
+  .loc svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--amber)}
   /* Lightbox */
-  .lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(5,16,30,.96);color:#fff}
-  .lb::backdrop{background:rgba(5,16,30,.96)}
+  .lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(5,16,30,.97);color:#fff}
+  .lb::backdrop{background:rgba(5,16,30,.97)}
   .lb[open]{display:flex;flex-direction:column}
-  .lb-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px calc(12px);padding-top:calc(12px + env(safe-area-inset-top))}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
   .lb-count{font-size:.9rem;opacity:.75}
-  .lb-btn{background:rgba(255,255,255,.12);border:0;color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:1.5rem;line-height:1}
-  .lb-btn:hover{background:rgba(255,255,255,.22)}
+  .lb-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:1.6rem;line-height:1}
+  .lb-btn:hover{background:rgba(255,255,255,.24)}
   .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px;touch-action:pan-y}
   .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}
   .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
   .lb-prev{left:14px}.lb-next{right:14px}
   .lb-cap{padding:14px 20px calc(18px + env(safe-area-inset-bottom));text-align:center}
-  .lb-cap strong{display:block;font-size:1.02rem}
-  .lb-cap span{font-size:.88rem;opacity:.75}
+  .lb-cap strong{display:block;font-size:1.05rem}
+  .lb-cap span{font-size:.9rem;opacity:.75}
   body.lb-lock{overflow:hidden}
-  @media (max-width:980px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .wide-sm{grid-column:span 2}.wide .shot,.wide-sm .shot{aspect-ratio:8/5;height:auto;min-height:0}}
-  @media (max-width:760px){
-    .filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-inline:-20px;padding:2px 20px 6px;scrollbar-width:none}
-    .filters::-webkit-scrollbar{display:none}
-    .gallery{gap:10px}
-    .shot{border-radius:12px}
-    .shot figcaption{padding:28px 10px 9px}
-    .shot strong{font-size:.84rem}
-    .shot span{font-size:.72rem}
-    .lb-prev,.lb-next{display:none}
+  @media (max-width:980px){.gallery{grid-template-columns:repeat(2,1fr);gap:16px}}
+  @media (max-width:600px){
+    .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:static;padding:0}
+    .works-hint{font-size:.9rem}
+    .filters button{justify-content:center;padding:8px 10px}
+    .gallery{grid-template-columns:1fr;gap:18px}
+    .ph{aspect-ratio:4/3.4}
+    .meta{padding:14px 16px 16px}
+    .lb-stage{padding-bottom:64px}
+    .lb-prev,.lb-next{top:auto;bottom:6px;transform:none}
   }
 
   /* Careers */
@@ -411,53 +414,62 @@
       <div class="center reveal">
         <span class="kicker">Our Works</span>
         <h2>Projects in the field</h2>
-        <p class="sub">Photos from our recent telecom projects across Mindanao: pole and tower installation, cell site work and civil works. Tap a photo to see it full size.</p>
+        <p class="sub">Photos from our recent telecom projects across Mindanao: pole and tower installation, cell site work and civil works.</p>
       </div>
+      <p class="works-hint">Tap any photo to view it full screen, then swipe to browse.</p>
       <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
-        <button type="button" data-filter="pole" aria-pressed="false">Poles &amp; towers</button>
-        <button type="button" data-filter="site" aria-pressed="false">Cell sites</button>
-        <button type="button" data-filter="civil" aria-pressed="false">Civil works</button>
+        <button type="button" data-filter="all" aria-pressed="true">All <span>8</span></button>
+        <button type="button" data-filter="pole" aria-pressed="false">Poles &amp; towers <span>5</span></button>
+        <button type="button" data-filter="site" aria-pressed="false">Cell sites <span>2</span></button>
+        <button type="button" data-filter="civil" aria-pressed="false">Civil works <span>1</span></button>
       </div>
       <ul class="gallery">
-        <li data-cat="civil" class="wide">
+        <li data-cat="civil">
           <button type="button" class="shot" data-full="images/works/work-7.webp" data-w="1280" data-h="960" aria-label="View photo: Cell site foundation: column concrete pouring">
-            <figure><img src="images/works/work-7-sm.webp" width="480" height="360" alt="Cell site foundation: column concrete pouring, Tagum City" loading="lazy" decoding="async"><figcaption><strong>Cell site foundation: column concrete pouring</strong><span>Tagum City · 2020</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-7-sm.webp" width="480" height="360" alt="Cell site foundation: column concrete pouring, Tagum City" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Civil works</span><strong>Cell site foundation: column concrete pouring</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Tagum City · 2020</span></span></span>
           </button>
         </li>
         <li data-cat="site">
           <button type="button" class="shot" data-full="images/works/work-4.webp" data-w="641" data-h="854" aria-label="View photo: Rooftop cell site antenna installation">
-            <figure><img src="images/works/work-4-sm.webp" width="480" height="640" alt="Rooftop cell site antenna installation, Poblacion District, Davao City" loading="lazy" decoding="async"><figcaption><strong>Rooftop cell site antenna installation</strong><span>Poblacion District, Davao City · 2020</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-4-sm.webp" width="480" height="640" alt="Rooftop cell site antenna installation, Poblacion District, Davao City" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Cell site</span><strong>Rooftop cell site antenna installation</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Poblacion District, Davao City · 2020</span></span></span>
           </button>
         </li>
         <li data-cat="pole">
           <button type="button" class="shot" data-full="images/works/work-2.webp" data-w="368" data-h="553" aria-label="View photo: Tower section lift with our field crew">
-            <figure><img src="images/works/work-2.webp" width="368" height="553" alt="Tower section lift with our field crew, Davao City" loading="lazy" decoding="async"><figcaption><strong>Tower section lift with our field crew</strong><span>Davao City</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-2.webp" width="368" height="553" alt="Tower section lift with our field crew, Davao City" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Poles &amp; towers</span><strong>Tower section lift with our field crew</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Davao City</span></span></span>
           </button>
         </li>
         <li data-cat="pole">
           <button type="button" class="shot" data-full="images/works/work-8.webp" data-w="641" data-h="854" aria-label="View photo: 35 ft pole erection">
-            <figure><img src="images/works/work-8-sm.webp" width="480" height="640" alt="35 ft pole erection, Davao–Cotabato Road, Kabacan, Cotabato" loading="lazy" decoding="async"><figcaption><strong>35 ft pole erection</strong><span>Davao–Cotabato Road, Kabacan, Cotabato · 2020</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-8-sm.webp" width="480" height="640" alt="35 ft pole erection, Davao–Cotabato Road, Kabacan, Cotabato" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Poles &amp; towers</span><strong>35 ft pole erection</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Davao–Cotabato Road, Kabacan, Cotabato · 2020</span></span></span>
           </button>
         </li>
         <li data-cat="pole">
           <button type="button" class="shot" data-full="images/works/work-1.webp" data-w="363" data-h="571" aria-label="View photo: Crane-assisted lift on site">
-            <figure><img src="images/works/work-1.webp" width="363" height="571" alt="Crane-assisted lift on site, Davao City" loading="lazy" decoding="async"><figcaption><strong>Crane-assisted lift on site</strong><span>Davao City</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-1.webp" width="363" height="571" alt="Crane-assisted lift on site, Davao City" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Poles &amp; towers</span><strong>Crane-assisted lift on site</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Davao City</span></span></span>
           </button>
         </li>
         <li data-cat="site">
           <button type="button" class="shot" data-full="images/works/work-6.webp" data-w="365" data-h="572" aria-label="View photo: Tower climber at the antenna mount">
-            <figure><img src="images/works/work-6.webp" width="365" height="572" alt="Tower climber at the antenna mount, Davao City" loading="lazy" decoding="async"><figcaption><strong>Tower climber at the antenna mount</strong><span>Davao City</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-6.webp" width="365" height="572" alt="Tower climber at the antenna mount, Davao City" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Cell site</span><strong>Tower climber at the antenna mount</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Davao City</span></span></span>
           </button>
         </li>
         <li data-cat="pole">
           <button type="button" class="shot" data-full="images/works/work-5.webp" data-w="641" data-h="854" aria-label="View photo: Removal of a 25 ft lightweight pole">
-            <figure><img src="images/works/work-5-sm.webp" width="480" height="640" alt="Removal of a 25 ft lightweight pole, Davao–Cotabato Road, Kabacan, Cotabato" loading="lazy" decoding="async"><figcaption><strong>Removal of a 25 ft lightweight pole</strong><span>Davao–Cotabato Road, Kabacan, Cotabato · 2020</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-5-sm.webp" width="480" height="640" alt="Removal of a 25 ft lightweight pole, Davao–Cotabato Road, Kabacan, Cotabato" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Poles &amp; towers</span><strong>Removal of a 25 ft lightweight pole</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Davao–Cotabato Road, Kabacan, Cotabato · 2020</span></span></span>
           </button>
         </li>
-        <li data-cat="pole" class="wide-sm">
+        <li data-cat="pole">
           <button type="button" class="shot" data-full="images/works/work-3.webp" data-w="364" data-h="569" aria-label="View photo: Rigging a pole section for lifting">
-            <figure><img src="images/works/work-3.webp" width="364" height="569" alt="Rigging a pole section for lifting, Davao City" loading="lazy" decoding="async"><figcaption><strong>Rigging a pole section for lifting</strong><span>Davao City</span></figcaption></figure>
+            <span class="ph"><img src="images/works/work-3.webp" width="364" height="569" alt="Rigging a pole section for lifting, Davao City" loading="lazy" decoding="async"><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+            <span class="meta"><span class="tag">Poles &amp; towers</span><strong>Rigging a pole section for lifting</strong><span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Davao City</span></span></span>
           </button>
         </li>
       </ul>
@@ -550,7 +562,7 @@
   fbtns.forEach(b=>b.addEventListener('click',()=>{fbtns.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.filter;items.forEach(li=>li.hidden=!(f==='all'||li.dataset.cat===f));}));
   // Our Works: lightbox
   const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');let cur=0,list=[];
-  function show(i){list=items.filter(li=>!li.hidden);cur=(i+list.length)%list.length;const b=list[cur].querySelector('.shot');lbImg.src=b.dataset.full;lbImg.width=b.dataset.w;lbImg.height=b.dataset.h;lbImg.alt=b.querySelector('img').alt;document.getElementById('lbTitle').textContent=b.querySelector('strong').textContent;document.getElementById('lbLoc').textContent=b.querySelector('figcaption span').textContent;document.getElementById('lbCount').textContent=(cur+1)+' / '+list.length;}
+  function show(i){list=items.filter(li=>!li.hidden);cur=(i+list.length)%list.length;const b=list[cur].querySelector('.shot');lbImg.src=b.dataset.full;lbImg.width=b.dataset.w;lbImg.height=b.dataset.h;lbImg.alt=b.querySelector('img').alt;document.getElementById('lbTitle').textContent=b.querySelector('.meta strong').textContent;document.getElementById('lbLoc').textContent=b.querySelector('.loc span').textContent;document.getElementById('lbCount').textContent=(cur+1)+' / '+list.length;}
   items.forEach(li=>li.querySelector('.shot').addEventListener('click',()=>{list=items.filter(x=>!x.hidden);show(list.indexOf(li));lb.showModal();document.body.classList.add('lb-lock');}));
   document.getElementById('lbPrev').onclick=()=>show(cur-1);document.getElementById('lbNext').onclick=()=>show(cur+1);
   document.getElementById('lbClose').onclick=()=>lb.close();
